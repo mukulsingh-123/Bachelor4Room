@@ -1,0 +1,374 @@
+<% layout("layouts/boilerplate") -%>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .form-container {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    margin: 30px auto;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    max-width: 700px;
+  }
+
+  .form-container h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 30px;
+    text-align: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .form-label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.6rem;
+    font-size: 0.95rem;
+  }
+
+  .form-control,
+  .form-select {
+    border: 2px solid #e0e0e0 !important;
+    border-radius: 8px !important;
+    padding: 0.65rem 0.9rem !important;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+  }
+
+  .form-control:focus,
+  .form-select:focus {
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25) !important;
+    background-color: #f8f9ff;
+  }
+
+  .form-control::placeholder {
+    color: #999;
+    font-size: 0.9rem;
+  }
+
+  .form-check {
+    margin: 1rem 0;
+  }
+
+  .form-check-input {
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-top: 0.2rem;
+    border: 2px solid #e0e0e0;
+    cursor: pointer;
+  }
+
+  .form-check-input:checked {
+    background-color: #667eea;
+    border-color: #667eea;
+  }
+
+  .form-check-input:focus {
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+  }
+
+  .form-check-label {
+    font-weight: 500;
+    color: #555;
+    cursor: pointer;
+    margin-left: 0.5rem;
+  }
+
+  .mb-3 {
+    margin-bottom: 1.5rem !important;
+  }
+
+  .update-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    border: none !important;
+    color: white !important;
+    font-weight: 600;
+    padding: 0.7rem 2.5rem !important;
+    border-radius: 50px !important;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    width: 100%;
+    cursor: pointer;
+    margin-top: 1.5rem !important;
+    margin-right: 0.5rem !important;
+  }
+
+  .update-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+    color: white !important;
+  }
+
+  .update-btn:active {
+    transform: translateY(0);
+  }
+
+  .delete-btn {
+    background: linear-gradient(135deg, #f44336 0%, #da190b 100%) !important;
+    border: none !important;
+    color: white !important;
+    font-weight: 600;
+    padding: 0.7rem 2.5rem !important;
+    border-radius: 50px !important;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    margin-top: 1.5rem !important;
+  }
+
+  .delete-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(244, 67, 54, 0.3);
+    color: white !important;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .btn-group .delete-btn {
+    flex: 1;
+    margin-top: 0;
+  }
+
+  .btn-group .update-btn {
+    flex: 2;
+    margin: 0;
+  }
+
+  .valid-feedback,
+  .invalid-feedback {
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+  }
+
+  .invalid-feedback {
+    color: #dc3545;
+    display: block;
+  }
+
+  .img-preview {
+    max-width: 150px;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .img-preview-label {
+    color: #666;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .row {
+    margin-right: -0.75rem;
+    margin-left: -0.75rem;
+  }
+
+  .row > * {
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .form-container {
+      margin: 15px;
+      padding: 30px 20px;
+      border-radius: 16px;
+    }
+
+    .form-container h3 {
+      font-size: 1.6rem;
+      margin-bottom: 25px;
+    }
+
+    .form-label {
+      font-size: 0.9rem;
+    }
+
+    .form-control,
+    .form-select {
+      font-size: 0.9rem;
+      padding: 0.55rem 0.8rem !important;
+    }
+
+    .btn-group {
+      flex-direction: column;
+    }
+
+    .btn-group .update-btn,
+    .btn-group .delete-btn {
+      flex: 1;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .form-container {
+      margin: 10px;
+      padding: 20px 15px;
+      border-radius: 12px;
+    }
+
+    .form-container h3 {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .form-control,
+    .form-select {
+      font-size: 0.85rem;
+      padding: 0.5rem 0.7rem !important;
+      height: 38px;
+    }
+
+    .mb-3 {
+      margin-bottom: 1rem !important;
+    }
+
+    .img-preview {
+      max-width: 120px;
+    }
+
+    .form-check-label {
+      font-size: 0.85rem;
+    }
+
+    .btn-group {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .btn-group .update-btn,
+    .btn-group .delete-btn {
+      padding: 0.6rem 1.5rem !important;
+      font-size: 0.9rem;
+    }
+  }
+</style>
+
+<div class="form-container">
+  <h3>Edit Your Listing</h3>
+  <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
+      
+      <div class="mb-3">          
+        <label for="title" class="form-label">Title</label>
+        <input name="listing[title]" value="<%= listing.title %>" type="text" class="form-control" required />
+        <div class="valid-feedback">Title looks good!</div>
+        <div class="invalid-feedback">Title is required</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea name="listing[description]" class="form-control" required><%= listing.description %></textarea>
+        <div class="valid-feedback">Description looks good!</div>
+        <div class="invalid-feedback">Please provide a description</div>
+      </div>
+
+      <div class="mb-3">
+        Original Listing Image <br>
+        <img src="<%= originalImageUrl %>" width="100" height="100" alt="Listing Image" />
+      </div>
+
+      <div class="mb-3">
+        <label for="image" class="form-label">Upload New Image</label>
+        <!-- **Note: name must be exactly as multer expects below** -->
+        <input name="listing[image]" type="file" class="form-control"/>
+      </div>
+
+      <div class="row">
+        <div class="mb-3 col-md-4">
+          <label for="price" class="form-label">Price</label>
+          <input name="listing[price]" value="<%= listing.price %>" type="number" class="form-control" />
+          <div class="invalid-feedback">Please enter price here!</div>
+        </div>
+
+        <div class="mb-3 col-md-8">
+          <label for="country" class="form-label">Country</label>
+          <input name="listing[country]" value="<%= listing.country %>" type="text" class="form-control" required />
+          <div class="invalid-feedback">Country name should be valid</div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="location" class="form-label">Location</label>
+        <input name="listing[location]" value="<%= listing.location %>" type="text" class="form-control" required />
+        <div class="invalid-feedback">Location name should be valid</div>
+      </div>
+
+      <div class="row">
+        <div class="mb-3 col-md-4">
+          <label for="roomType" class="form-label">Room Type</label>
+          <select name="listing[roomType]" class="form-control" required>
+            <option disabled>Select Room Type</option>
+            <option value="Single" <%= listing.roomType === "Single" ? "selected" : "" %>>Single</option>
+            <option value="Shared" <%= listing.roomType === "Shared" ? "selected" : "" %>>Shared</option>
+            <option value="1BHK" <%= listing.roomType === "1BHK" ? "selected" : "" %>>1BHK</option>
+            <option value="2BHK" <%= listing.roomType === "2BHK" ? "selected" : "" %>>2BHK</option>
+            <option value="3BHK" <%= listing.roomType === "3BHK" ? "selected" : "" %>>3BHK</option>
+          </select>
+          <div class="invalid-feedback">Please select a room type</div>
+        </div>
+
+        <div class="mb-3 col-md-8">
+          <label for="furnished" class="form-label">Furnished</label>
+          <select name="listing[furnished]" class="form-control">
+            <option value="true" <%= listing.furnished ? "selected" : "" %>>Yes</option>
+            <option value="false" <%= !listing.furnished ? "selected" : "" %>>No</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="bachelorAllowed" class="form-label">Bachelor Allowed</label>
+        <select name="listing[bachelorAllowed]" class="form-control" required>
+          <option value="" disabled>Select an option</option>
+          <option value="true" <%= listing.bachelorAllowed ? "selected" : "" %>>Yes</option>
+          <option value="false" <%= !listing.bachelorAllowed ? "selected" : "" %>>No</option>
+        </select>
+        <div class="invalid-feedback">Please select if bachelors are allowed.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="wifi" class="form-label">WiFi Available</label>
+        <select name="listing[wifi]" class="form-control" required>
+          <option value="true" <%= listing.wifi ? "selected" : "" %>>Yes</option>
+          <option value="false" <%= !listing.wifi ? "selected" : "" %>>No</option>
+        </select>
+        <div class="invalid-feedback">Please select WiFi availability.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="nearbyCollege" class="form-label">Nearby College</label>
+        <input name="listing[nearbyCollege]" value="<%= listing.nearbyCollege %>" type="text" class="form-control" />
+      </div>
+
+      <div class="mb-3">
+        <label for="mobileNumber" class="form-label">Mobile Number</label>
+        <input name="listing[mobileNumber]" value="<%= listing.mobileNumber %>" type="text" class="form-control" required />
+        <div class="invalid-feedback">Please enter a valid mobile number</div>
+      </div>
+
+      <button type="submit" class="btn update-btn">Update Listing</button>
+    </form>
+</div>

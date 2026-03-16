@@ -1,0 +1,291 @@
+<% layout("layouts/boilerplate") -%>
+
+<style>
+  html, body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .login-wrapper {
+    width: 100%;
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
+    animation: slideIn 0.6s ease;
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .login-left {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+  }
+
+  .login-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .login-left h2 {
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 15px;
+    letter-spacing: -1px;
+  }
+
+  .login-left p {
+    font-size: 15px;
+    opacity: 0.9;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .features {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    margin-top: 30px;
+    width: 100%;
+  }
+
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .login-right {
+    background: white;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .login-right h1 {
+    font-size: 28px;
+    font-weight: 900;
+    color: #1f2937;
+    margin-bottom: 10px;
+  }
+
+  .login-right .subtitle {
+    font-size: 14px;
+    color: #9ca3af;
+    margin-bottom: 40px;
+    font-weight: 500;
+  }
+
+  .form-group {
+    margin-bottom: 22px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #667eea;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    background: #f9fafb;
+  }
+
+  .form-group input:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 5px rgba(102, 126, 234, 0.1);
+  }
+
+  .form-group input::placeholder {
+    color: #d1d5db;
+  }
+
+  .login-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+
+  .login-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+  }
+
+  .login-btn:active {
+    transform: translateY(-1px);
+  }
+
+  .login-footer {
+    text-align: center;
+    font-size: 14px;
+    color: #6b7280;
+  }
+
+  .login-footer a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+  }
+
+  .login-footer a:hover {
+    color: #764ba2;
+    text-decoration: underline;
+  }
+
+  .divider {
+    text-align: center;
+    margin: 20px 0;
+    color: #d1d5db;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .login-wrapper {
+      grid-template-columns: 1fr;
+    }
+
+    .login-left {
+      padding: 40px 30px;
+    }
+
+    .login-right {
+      padding: 40px 30px;
+    }
+
+    .login-left h2 {
+      font-size: 24px;
+    }
+
+    .login-icon {
+      font-size: 60px;
+    }
+
+    .features {
+      display: none;
+    }
+  }
+</style>
+
+<div class="login-wrapper">
+  <!-- Left Side -->
+  <div class="login-left">
+    <div class="login-icon">🔐</div>
+    <h2>Bachelors4Room</h2>
+    <p>Find your perfect student accommodation today. Verified listings from trusted owners.</p>
+    
+    <div class="features">
+      <div class="feature">
+        <span>✅</span>
+        <span>Verified Accommodations</span>
+      </div>
+      <div class="feature">
+        <span>✅</span>
+        <span>Real Reviews & Ratings</span>
+      </div>
+      <div class="feature">
+        <span>✅</span>
+        <span>Secure Communication</span>
+      </div>
+      <div class="feature">
+        <span>✅</span>
+        <span>Affordable Options</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Side -->
+  <div class="login-right">
+    <h1>Welcome Back 👋</h1>
+    <p class="subtitle">Sign in to your account to continue</p>
+
+    <form method="POST" action="/login" class="needs-validation" novalidate>
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" name="username" id="username" placeholder="Enter your username" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password" placeholder="Enter your password" required>
+      </div>
+
+      <button class="login-btn" type="submit">🔓 Login</button>
+
+      <div class="divider">OR</div>
+
+      <p class="login-footer">
+        Don't have an account? <a href="/signup">Create one now</a>
+      </p>
+    </form>
+  </div>
+</div>

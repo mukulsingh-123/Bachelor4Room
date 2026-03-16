@@ -1,0 +1,843 @@
+<% layout("layouts/boilerplate") -%>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding-top: 0 !important;
+  }
+
+  .listings-container {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    margin: 25px auto;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  }
+
+  .filter-bar {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 30px;
+    border-left: 4px solid #667eea;
+  }
+
+  .category-scroll { 
+    scrollbar-width: none; 
+  }
+  .category-scroll::-webkit-scrollbar { 
+    display: none; 
+  }
+  
+  .category-item { 
+    text-decoration: none; 
+    color: #6b6b6b; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    padding: 12px 16px; 
+    white-space: nowrap; 
+    border-radius: 8px;
+    background: white;
+    border: 2px solid transparent;
+    transition: all 0.2s ease; 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  
+  .category-item i { 
+    font-size: 24px; 
+    line-height: 1; 
+    margin-bottom: 8px; 
+    color: #667eea;
+  }
+  
+  .category-item:hover { 
+    color: #667eea; 
+    transform: translateY(-3px); 
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    border-color: #667eea;
+  }
+  
+  .category-item.active { 
+    color: white;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: #667eea;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  }
+
+  .category-item.active i {
+    color: white;
+  }
+  
+  .scroll-btn { 
+    width: 40px; 
+    height: 40px; 
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+  }
+
+  .scroll-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  }
+  
+  .listing-card { 
+    transition: all 0.3s ease;
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    background: white;
+  }
+
+  .listing-card:hover { 
+    transform: translateY(-8px); 
+    box-shadow: 0 12px 32px rgba(102, 126, 234, 0.25);
+  }
+
+  .card-body {
+    padding: 16px;
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+  }
+
+  .card-text {
+    color: #666;
+    font-size: 0.9rem;
+  }
+
+  .price-display {
+    font-size: 1.3rem;
+    color: #ff6b35;
+    margin-top: 10px;
+    font-weight: 700;
+  }
+
+  .location-text {
+    color: #8c8c8c;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+  }
+
+  .badge {
+    border-radius: 6px;
+    font-weight: 600;
+    padding: 6px 12px;
+    display: inline-block;
+    margin-top: 10px;
+    margin-right: 6px;
+  }
+
+  .wishlist-btn i { 
+    cursor: pointer; 
+    transition: all 0.2s ease;
+    background: rgba(0, 0, 0, 0.4) !important;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .wishlist-btn i.active { 
+    color: #ff4757 !important; 
+    background: white !important;
+    transform: scale(1.15);
+  }
+
+  .filters-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .filters-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  }
+
+  .modal-content {
+    border-radius: 12px;
+    border: none;
+  }
+
+  .form-select, .form-control {
+    border-radius: 8px;
+    border: 2px solid #e0e0e0;
+  }
+
+  .form-select:focus, .form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+  }
+
+  .image-container {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+
+  .image-container img {
+    height: 14rem;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .listing-card:hover .image-container img {
+    transform: scale(1.05);
+  }
+
+  .rating-badge {
+    position: absolute;
+    top: 10px;
+    right: 50px;
+    background: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  .rating-badge .stars {
+    color: #ffc107;
+  }
+
+  .bachelor-badge {
+    background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+    color: white;
+  }
+
+  .no-bachelor-badge {
+    background: linear-gradient(135deg, #f44336 0%, #da190b 100%);
+    color: white;
+  }
+
+  .room-type-badge {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+  }
+
+  /* ======== RESPONSIVE DESIGN ======== */
+
+  @media (max-width: 768px) {
+    .listings-container {
+      margin: 15px;
+      padding: 15px;
+      border-radius: 16px;
+    }
+
+    .filter-bar {
+      padding: 12px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+    }
+
+    .category-item {
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+
+    .category-item i {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .scroll-btn {
+      width: 36px;
+      height: 36px;
+      font-size: 0.9rem;
+    }
+
+    .filters-btn {
+      padding: 8px 16px;
+      font-size: 0.9rem;
+    }
+
+    .listing-card {
+      border-radius: 12px;
+    }
+
+    .listing-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-body {
+      padding: 12px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .card-text {
+      font-size: 0.85rem;
+    }
+
+    .price-display {
+      font-size: 1.1rem;
+      margin-top: 8px;
+    }
+
+    .location-text {
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      margin-top: 8px;
+      margin-right: 4px;
+    }
+
+    .image-container img {
+      height: 12rem;
+    }
+
+    .rating-badge {
+      top: 8px;
+      right: 45px;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+    }
+
+    .row {
+      margin: 0 !important;
+    }
+
+    .col {
+      padding: 8px !important;
+    }
+  }
+
+  @media (max-width: 576px) {
+    body {
+      padding: 0;
+    }
+
+    .listings-container {
+      margin: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .filter-bar {
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border-left: 3px solid #667eea;
+    }
+
+    .category-scroll {
+      gap: 8px;
+    }
+
+    .category-item {
+      padding: 8px 10px;
+      font-size: 0.75rem;
+      min-width: 60px;
+    }
+
+    .category-item i {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .scroll-btn {
+      width: 32px;
+      height: 32px;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .filters-btn {
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .row {
+      margin: 0 !important;
+      gap: 8px !important;
+    }
+
+    .col {
+      padding: 4px !important;
+    }
+
+    .listing-card {
+      border-radius: 10px;
+    }
+
+    .listing-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2) !important;
+    }
+
+    .image-container img {
+      height: 11rem;
+    }
+
+    .card-body {
+      padding: 10px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .card-text {
+      font-size: 0.8rem;
+      line-height: 1.3;
+    }
+
+    .price-display {
+      font-size: 1rem;
+      margin-top: 6px;
+    }
+
+    .location-text {
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      padding: 3px 6px;
+      margin-top: 6px;
+      margin-right: 3px;
+    }
+
+    .rating-badge {
+      top: 6px;
+      right: 40px;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+    }
+
+    .rating-badge .stars {
+      font-size: 0.9rem;
+    }
+
+    .wishlist-btn {
+      margin: 6px !important;
+    }
+
+    .wishlist-btn i {
+      width: 32px;
+      height: 32px;
+      font-size: 1rem;
+    }
+
+    .modal {
+      --bs-modal-margin: 0.5rem;
+    }
+
+    .modal-dialog {
+      margin: 0.5rem;
+    }
+
+    .modal-content {
+      border-radius: 10px;
+    }
+
+    .modal-body {
+      padding: 15px;
+    }
+
+    .form-control,
+    .form-select {
+      height: 40px;
+      font-size: 14px;
+      border-radius: 6px;
+      padding: 8px 12px;
+    }
+
+    .form-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-check {
+      margin-bottom: 8px;
+    }
+
+    .form-check-label {
+      font-size: 0.85rem;
+      margin-left: 6px;
+    }
+
+    .form-check-input {
+      width: 1.1rem;
+      height: 1.1rem;
+      margin-top: 0.15rem;
+    }
+
+    .modal-footer {
+      padding: 12px;
+      gap: 8px;
+    }
+
+    .modal-footer .btn {
+      font-size: 0.9rem;
+      padding: 8px 16px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .listings-container {
+      max-width: 1400px;
+      margin: 40px auto;
+      padding: 30px;
+    }
+
+    .filter-bar {
+      padding: 20px;
+      margin-bottom: 35px;
+    }
+
+    .category-item {
+      padding: 14px 18px;
+    }
+
+    .listing-card {
+      border-radius: 18px;
+    }
+
+    .image-container img {
+      height: 16rem;
+    }
+
+    .card-body {
+      padding: 18px;
+    }
+  }
+
+  @media (min-width: 1400px) {
+    .listings-container {
+      max-width: 1500px;
+    }
+
+    .image-container img {
+      height: 17rem;
+    }
+  }
+
+  /* Touch-friendly adjustments for mobile */
+  @media (hover: none) and (pointer: coarse) {
+    .category-item:active {
+      transform: translateY(-2px);
+    }
+
+    .listing-card:active {
+      transform: translateY(-4px);
+    }
+
+    .wishlist-btn i:active {
+      transform: scale(1.1);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+  }
+
+</style>
+
+<div class="listings-container">
+  <div class="container-fluid">
+
+    <!-- Categories / Filters bar -->
+    <div class="filter-bar">
+      <div class="d-flex align-items-center gap-2" style="overflow: hidden;">
+
+        <!-- Left chevron -->
+        <button class="btn scroll-btn" data-dir="left" aria-label="Scroll left">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <!-- Scrollable categories -->
+        <div id="categoryScroll" class="category-scroll flex-grow-1 d-flex align-items-center gap-3 overflow-auto px-2">
+          <a href="#" class="category-item" data-merge="roomType=Single">
+            <i class="fa-solid fa-bed"></i>
+            <span>Single</span>
+          </a>
+          <a href="#" class="category-item" data-merge="roomType=Shared">
+            <i class="fa-solid fa-people-roof"></i>
+            <span>Shared</span>
+          </a>
+          <a href="#" class="category-item" data-merge="roomType=1BHK">
+            <i class="fa-solid fa-home"></i>
+            <span>1BHK</span>
+          </a>
+          <a href="#" class="category-item" data-merge="roomType=2BHK">
+            <i class="fa-solid fa-building"></i>
+            <span>2BHK</span>
+          </a>
+          <a href="#" class="category-item" data-merge="roomType=3BHK">
+            <i class="fa-solid fa-city"></i>
+            <span>3BHK</span>
+          </a>
+          <a href="#" class="category-item" data-merge="wifi=true">
+            <i class="fa-solid fa-wifi"></i>
+            <span>Wi-Fi</span>
+          </a>
+          <a href="#" class="category-item" data-merge="nearCollege=true">
+            <i class="fa-solid fa-school"></i>
+            <span>Near College</span>
+          </a>
+          <a href="#" class="category-item" data-merge="bachelorAllowed=true">
+            <i class="fa-solid fa-user-check"></i>
+            <span>Bachelor</span>
+          </a>
+        </div>
+
+        <!-- Right chevron -->
+        <button class="btn scroll-btn" data-dir="right" aria-label="Scroll right">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <!-- Filters pill -->
+        <button class="btn filters-btn ms-2" id="openFilters">
+          <i class="fa-solid fa-sliders me-2"></i>
+          <span>Filters</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Listings Section -->
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-4 g-4">
+      <% for (let listing of allListings) { %>
+        <div class="col">
+          <a href="/listings/<%= listing._id %>" class="listing-link text-decoration-none text-dark">
+            <div class="card h-100 shadow-sm listing-card">
+              
+              <!-- Image + Heart + Rating -->
+              <div class="image-container position-relative">
+                <img src="<%= listing.image.url %>" 
+                     class="card-img-top" 
+                     alt="Room Image"
+                     onerror="this.src='/images/fallback.jpg';" />
+                
+                <!-- Rating Badge (if reviews exist) -->
+                <% if (listing.reviews && listing.reviews.length > 0) { %>
+                  <% 
+                    const avgRating = (listing.reviews.reduce((sum, rev) => sum + rev.rating, 0) / listing.reviews.length).toFixed(1);
+                  %>
+                  <div class="rating-badge">
+                    <span class="stars">★</span>
+                    <strong><%= avgRating %></strong>
+                  </div>
+                <% } %>
+
+                <!-- Heart Wishlist -->
+                <div class="wishlist-btn position-absolute top-0 end-0 m-3">
+                  <i class="fa-regular fa-heart fs-5 text-white"></i>
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title"><%= listing.title %></h5>
+                <p class="location-text mb-2">
+                  <i class="fa-solid fa-location-dot me-1" style="color: #667eea;"></i>
+                  <%= listing.location %>, <%= listing.country %>
+                </p>
+                <p class="card-text flex-grow-1"><%= listing.description %></p>
+
+                <!-- Price -->
+                <p class="price-display mb-0"
+                   data-price="<%= listing.price %>"
+                   data-baseprice="<%= listing.basePrice || Math.round(listing.price / 1.18) %>">
+                   ₹<%= listing.price.toLocaleString("en-IN") %>/mo
+                </p>
+                
+                <!-- Badges -->
+                <div class="mt-3">
+                  <span class="badge room-type-badge"><%= listing.roomType %></span>
+                  <% if (listing.bachelorAllowed) { %>
+                    <span class="badge bachelor-badge">✓ Bachelor</span>
+                  <% } else { %>
+                    <span class="badge no-bachelor-badge">No Bachelor</span>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<!-- Filters Modal -->
+<div class="modal fade" id="filtersModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content rounded-4">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">🔍 Advanced Filters</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="filtersForm">
+          <!-- Price Range -->
+          <div class="mb-4">
+            <label class="form-label fw-600">Max Price (₹)</label>
+            <input type="number" class="form-control form-control-lg" name="maxPrice" placeholder="e.g. 10000">
+          </div>
+
+          <!-- Room Type -->
+          <div class="mb-4">
+            <label class="form-label fw-600">Room Type</label>
+            <select class="form-select form-select-lg" name="roomType">
+              <option value="">Any Type</option>
+              <option value="Single">Single Room</option>
+              <option value="Shared">Shared Room</option>
+              <option value="1BHK">1BHK</option>
+              <option value="2BHK">2BHK</option>
+              <option value="3BHK">3BHK</option>
+            </select>
+          </div>
+
+          <!-- Amenities -->
+          <div class="mb-4">
+            <label class="form-label fw-600 mb-3">Amenities</label>
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="checkbox" name="wifi" value="true" id="filterWifi">
+              <label class="form-check-label" for="filterWifi">
+                <i class="fa-solid fa-wifi me-2 text-primary"></i> Wi-Fi
+              </label>
+            </div>
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="checkbox" name="nearCollege" value="true" id="filterCollege">
+              <label class="form-check-label" for="filterCollege">
+                <i class="fa-solid fa-school me-2 text-primary"></i> Near College
+              </label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="bachelorAllowed" value="true" id="filterBachelor">
+              <label class="form-check-label" for="filterBachelor">
+                <i class="fa-solid fa-user-check me-2 text-primary"></i> Bachelor Allowed
+              </label>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer border-0">
+        <button class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary px-4" id="applyFilters">Apply Filters</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JS -->
+<script>
+  // Smooth scroll
+  document.querySelectorAll('.scroll-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const dir = btn.dataset.dir === 'left' ? -1 : 1;
+      document.getElementById('categoryScroll').scrollBy({ left: dir * 320, behavior: 'smooth' });
+    });
+  });
+
+  // Category pills
+  const baseUrl = '/listings';
+  document.querySelectorAll('.category-item').forEach(a => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const params = new URLSearchParams(window.location.search);
+      (a.dataset.merge || '').split('&').forEach(pair => {
+        if (!pair) return;
+        const [k, v] = pair.split('=');
+        params.set(k, v);
+      });
+      window.location.href = `${baseUrl}?${params.toString()}`;
+    });
+  });
+
+  // Highlight active
+  (function setActiveFromURL() {
+    const params = new URLSearchParams(window.location.search);
+    const tests = [
+      ['roomType', 'Single', 'Single'],
+      ['roomType', 'Shared', 'Shared'],
+      ['roomType', '1BHK', '1BHK'],
+      ['roomType', '2BHK', '2BHK'],
+      ['roomType', '3BHK', '3BHK'],
+      ['wifi', 'true', 'Wi-Fi'],
+      ['nearCollege', 'true', 'Near College'],
+      ['bachelorAllowed', 'true', 'Bachelor'],
+    ];
+    document.querySelectorAll('.category-item').forEach(a => a.classList.remove('active'));
+    for (const [k, v, label] of tests) {
+      if (params.get(k) === v) {
+        const el = [...document.querySelectorAll('.category-item')]
+          .find(a => a.textContent.trim() === label);
+        if (el) el.classList.add('active');
+      }
+    }
+  })();
+
+  // Filters modal
+  document.getElementById('openFilters')?.addEventListener('click', () => {
+    new bootstrap.Modal(document.getElementById('filtersModal')).show();
+  });
+
+  // Apply Filters
+  document.getElementById('applyFilters').addEventListener('click', () => {
+    const form = document.getElementById('filtersForm');
+    const params = new URLSearchParams(window.location.search);
+
+    // merge form values into params
+    [...form.elements].forEach(el => {
+      if (!el.name) return;
+      if ((el.type === "checkbox" && !el.checked) || el.value === "") {
+        params.delete(el.name);
+      } else {
+        params.set(el.name, el.value);
+      }
+    });
+
+    window.location.href = `${baseUrl}?${params.toString()}`;
+  });
+
+  // Wishlist toggle
+  document.querySelectorAll('.wishlist-btn i').forEach((heart, idx) => {
+    if (localStorage.getItem(`wishlist-${idx}`) === 'true') {
+      heart.classList.remove('fa-regular');
+      heart.classList.add('fa-solid', 'active');
+    }
+    heart.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      heart.classList.toggle('fa-regular');
+      heart.classList.toggle('fa-solid');
+      heart.classList.toggle('active');
+      localStorage.setItem(`wishlist-${idx}`, heart.classList.contains('active'));
+    });
+  });
+</script>

@@ -1,0 +1,292 @@
+<% layout("layouts/boilerplate") %>
+
+<style>
+  body {
+    background-color: #f7f9fa;
+  }
+
+  .checkout-title {
+    font-weight: 700;
+  }
+
+  .section-card {
+    background: #ffffff;
+    border-radius: 12px;
+  }
+
+  .payment-option {
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .payment-option:hover {
+    border-color: #dc3545;
+    background-color: #fff5f5;
+  }
+
+  .payment-option input {
+    accent-color: #dc3545;
+  }
+
+  .order-summary {
+    position: sticky;
+    top: 90px;
+  }
+
+  .price-highlight {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #dc3545;
+  }
+
+  .secure-text {
+    font-size: 0.85rem;
+    color: #6c757d;
+  }
+</style>
+
+<div class="container mt-5 mb-5">
+  <div class="row">
+
+    <!-- LEFT COLUMN -->
+    <div class="col-lg-7">
+
+      <h3 class="checkout-title mb-4">Checkout</h3>
+
+      <!-- BILLING -->
+      <div class="section-card p-4 mb-4 shadow-sm">
+        <h5 class="fw-semibold mb-3">Billing address</h5>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold">Country</label>
+            <select class="form-select">
+              <option selected>India</option>
+            </select>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold">State</label>
+            <select class="form-select">
+              <option selected disabled>Select a state</option>
+              <option>Andaman and Nicobar Islands</option>
+              <option>Andhra Pradesh</option>
+              <option>Arunachal Pradesh</option>
+              <option>Assam</option>
+              <option>Bihar</option>
+              <option>Chandigarh</option>
+              <option>Chhattisgarh</option>
+              <option>Dadra and Nagar Haveli</option>
+              <option>Daman and Diu</option>
+              <option>Delhi</option>
+              <option>Goa</option>
+              <option>Gujarat</option>
+              <option>Haryana</option>
+              <option>Himachal Pradesh</option>
+              <option>Jammu and Kashmir</option>
+              <option>Jharkhand</option>
+              <option>Karnataka</option>
+              <option>Kerala</option>
+              <option>Lakshadweep</option>
+              <option>Madhya Pradesh</option>
+              <option>Maharashtra</option>
+              <option>Manipur</option>
+              <option>Meghalaya</option>
+              <option>Mizoram</option>
+              <option>Nagaland</option>
+              <option>Odisha</option>
+              <option>Puducherry</option>
+              <option>Punjab</option>
+              <option>Rajasthan</option>
+              <option>Sikkim</option>
+              <option>Tamil Nadu</option>
+              <option>Telangana</option>
+              <option>Tripura</option>
+              <option>Uttar Pradesh</option>
+              <option>Uttarakhand</option>
+              <option>West Bengal</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAYMENT METHOD -->
+      <div class="section-card p-4 shadow-sm">
+        <h5 class="fw-semibold mb-3">
+          Payment method
+          <span class="secure-text ms-2">
+            <i class="bi bi-shield-lock"></i> Secure & encrypted
+          </span>
+        </h5>
+
+        <!-- UPI -->
+        <label class="payment-option d-flex align-items-center mb-3">
+          <input type="radio" name="paymentMethod" checked class="form-check-input me-3">
+          <div class="flex-grow-1">
+            <strong>UPI</strong>
+            <div class="text-muted small">
+              Google Pay, PhonePe, Paytm, BHIM
+            </div>
+          </div>
+          <span class="badge bg-success">Recommended</span>
+        </label>
+
+        <!-- CARD -->
+        <label class="payment-option d-flex align-items-center mb-3">
+          <input type="radio" name="paymentMethod" class="form-check-input me-3">
+          <div class="flex-grow-1">
+            <strong>Debit / Credit Card</strong>
+            <div class="text-muted small">
+              Visa, MasterCard, RuPay
+            </div>
+          </div>
+        </label>
+
+        <!-- NET BANKING -->
+        <label class="payment-option d-flex align-items-center">
+          <input type="radio" name="paymentMethod" class="form-check-input me-3">
+          <div class="flex-grow-1">
+            <strong>Net Banking</strong>
+            <div class="text-muted small">
+              All major Indian banks
+            </div>
+          </div>
+        </label>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="col-lg-5">
+      <div class="section-card p-4 shadow-sm order-summary">
+
+        <h5 class="fw-bold mb-3">Order summary</h5>
+
+        <p class="mb-1"><strong>Room:</strong> <%= listing.title %></p>
+        <p class="mb-1"><strong>Location:</strong> <%= listing.location %></p>
+        <p class="mb-3"><strong>Room Type:</strong> <%= listing.roomType %></p>
+
+        <hr>
+
+        <div class="d-flex justify-content-between mb-2">
+          <span>Booking fee</span>
+          <span>₹ <%= listing.price %></span>
+        </div>
+
+        <hr>
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="fw-bold">Total</span>
+          <span class="price-highlight">₹ <%= listing.price %></span>
+        </div>
+
+        <!-- PROCEED -->
+        <form id="paymentForm" onsubmit="return false;">
+          <input type="hidden" name="listingId" value="<%= listing._id %>">
+          <button type="submit" class="btn btn-danger btn-lg w-100 fw-bold">
+            🔒 Proceed to Payment
+          </button>
+        </form>
+
+        <p class="secure-text text-center mt-3">
+          <i class="bi bi-shield-check"></i> Secure UPI Payment
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- QR CODE MODAL -->
+<div class="modal fade" id="qrModal" tabindex="-1" aria-labelledby="qrModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg">
+      <div class="modal-header bg-gradient border-0 text-white" style="background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);">
+        <div>
+          <h5 class="modal-title fw-bold mb-0" id="qrModalLabel">
+            <i class="bi bi-qr-code"></i> UPI Payment
+          </h5>
+          <small class="text-white-50">Scan with any UPI app</small>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      
+      <div class="modal-body p-5 text-center">
+        <!-- QR Container with glow effect -->
+        <div id="qrContainer" class="mb-4 d-flex justify-content-center" style="position: relative;">
+          <div style="
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(220, 53, 69, 0.15);
+            border: 2px solid #dc3545;
+          ">
+            <canvas id="qrCode" style="display: block;"></canvas>
+          </div>
+        </div>
+
+        <!-- Payment Details -->
+        <div class="row mb-4">
+          <div class="col-6">
+            <div class="p-3 bg-light rounded-3">
+              <small class="text-muted d-block">Amount</small>
+              <h4 class="text-danger fw-bold mb-0"><span id="qrAmount">₹0</span></h4>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="p-3 bg-light rounded-3">
+              <small class="text-muted d-block">UPI ID</small>
+              <small id="upiId" class="font-monospace fw-bold d-block" style="color: #495057; word-break: break-all;">bachelors4room@upi</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="alert alert-info mb-4 text-start" style="background-color: #e7f3ff; border: 1px solid #b3d9ff; border-radius: 10px;">
+          <div class="d-flex">
+            <i class="bi bi-info-circle-fill text-info me-3" style="font-size: 1.2rem; flex-shrink: 0;"></i>
+            <div>
+              <strong class="d-block mb-1">How to pay:</strong>
+              <small>
+                1. Open any UPI app (Google Pay, PhonePe, Paytm, etc.)<br>
+                2. Scan this QR code<br>
+                3. Confirm the payment<br>
+                4. Click "Payment Confirmed" when done
+              </small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Message -->
+        <div id="paymentStatus"></div>
+      </div>
+
+      <div class="modal-footer border-top bg-light">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+          <i class="bi bi-x-circle"></i> Cancel
+        </button>
+        <button type="button" class="btn btn-danger" id="confirmPaymentBtn" style="min-width: 150px;">
+          <i class="bi bi-check-circle"></i> Payment Confirmed
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  #qrCode {
+    padding: 10px;
+    background: white;
+    border: 2px solid #dc3545;
+    border-radius: 10px;
+  }
+</style>
+
+<script>
+  const LISTING_ID = "<%= listing._id %>";
+</script>
+<script src="/js/payment.js"></script>

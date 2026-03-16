@@ -1,0 +1,385 @@
+<%- layout("layouts/boilerplate") %>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+<style>
+  body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 0;
+    margin: 0;
+  }
+
+  .chat-wrapper {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    height: calc(100vh - 140px);
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+    overflow: hidden;
+  }
+
+  .chat-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px 25px;
+    border-bottom: 3px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .chat-header-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .chat-header-title {
+    margin: 0;
+    font-size: 1.4em;
+    font-weight: 800;
+  }
+
+  .chat-header-status {
+    font-size: 0.85em;
+    opacity: 0.85;
+  }
+
+  .chat-header-user i {
+    font-size: 1.8em;
+  }
+
+  .back-button {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+    font-size: 0.95em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .back-button:hover {
+    background: rgba(255,255,255,0.3);
+  }
+
+  .messages-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 25px;
+    background: linear-gradient(to bottom, #f8f9fa, #ffffff);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .messages-container::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .messages-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+  }
+
+  .messages-container::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 10px;
+  }
+
+  .messages-container::-webkit-scrollbar-thumb:hover {
+    background: #764ba2;
+  }
+
+  .message-group {
+    display: flex;
+    margin-bottom: 10px;
+    animation: slideIn 0.3s ease-in-out;
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .message-group.sent {
+    justify-content: flex-end;
+  }
+
+  .message-group.received {
+    justify-content: flex-start;
+  }
+
+  .message-bubble {
+    max-width: 65%;
+    padding: 14px 18px;
+    border-radius: 16px;
+    word-wrap: break-word;
+    font-size: 0.95em;
+    line-height: 1.5;
+  }
+
+  .message-group.sent .message-bubble {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  }
+
+  .message-group.received .message-bubble {
+    background: #e8e8e8;
+    color: #333;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .message-time {
+    font-size: 0.75em;
+    margin-top: 6px;
+    opacity: 0.7;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .message-group.sent .message-time {
+    color: #667eea;
+    justify-content: flex-end;
+  }
+
+  .message-group.received .message-time {
+    color: #666;
+    justify-content: flex-start;
+  }
+
+  .chat-input-wrapper {
+    padding: 20px;
+    background: white;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+  }
+
+  .input-field {
+    flex: 1;
+    border: 2px solid #e0e0e0;
+    padding: 14px 16px;
+    border-radius: 25px;
+    font-size: 0.95em;
+    outline: none;
+    font-family: inherit;
+    transition: all 0.3s;
+    background: #f8f9fa;
+  }
+
+  .input-field:focus {
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+
+  .input-field::placeholder {
+    color: #999;
+  }
+
+  .btn-send {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.95em;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  }
+
+  .btn-send:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  }
+
+  .btn-send:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  @media (max-width: 768px) {
+    .chat-wrapper {
+      margin: 20px auto;
+      height: calc(100vh - 100px);
+    }
+
+    .chat-header-title {
+      font-size: 1.1em;
+    }
+
+    .message-bubble {
+      max-width: 85%;
+    }
+
+    .chat-header {
+      padding: 15px;
+    }
+  }
+</style>
+
+<div class="chat-wrapper">
+  <div class="chat-header">
+    <div class="chat-header-info">
+      <div class="chat-header-user">
+        <i class="fas fa-user-circle"></i>
+      </div>
+      <div>
+        <h3 class="chat-header-title"><%= otherUser.username %></h3>
+        <p class="chat-header-status">💬 Online</p>
+      </div>
+    </div>
+    <a href="/chats" class="back-button">
+      <i class="fas fa-arrow-left"></i>
+      Back
+    </a>
+  </div>
+
+  <div class="messages-container" id="messagesContainer">
+    <% if (chats && chats.length > 0) { %>
+      <% chats.forEach((chat) => { %>
+        <div class="message-group <%= chat.sender._id.toString() === currentUser._id.toString() ? 'sent' : 'received' %>">
+          <div>
+            <div class="message-bubble"><%= chat.message %></div>
+            <div class="message-time">
+              <i class="fas fa-clock"></i>
+              <%= new Date(chat.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) %>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    <% } else { %>
+      <div style="text-align: center; color: #999; padding: 40px 20px;">
+        <p style="font-size: 1.1em; font-weight: 600;">👋 Start a conversation!</p>
+        <p>Send your first message to get the conversation started</p>
+      </div>
+    <% } %>
+  </div>
+
+  <form id="messageForm" class="message-form" style="padding: 20px; background: white; border-top: 2px solid #e0e0e0; display: flex; gap: 10px;">
+    <input 
+      type="text" 
+      id="messageInput" 
+      placeholder="Type your message..." 
+      required
+      style="flex: 1; padding: 12px 15px; border: 2px solid #e0e0e0; border-radius: 25px; font-size: 0.95em; transition: border-color 0.3s;"
+    />
+    <button type="submit" class="btn-send">
+      <i class="fas fa-paper-plane"></i>
+      Send
+    </button>
+  </form>
+</div>
+
+<script>
+  const otherUserId = '<%= otherUser._id %>';
+  const currentUserId = '<%= currentUser._id %>';
+  const listingId = '<%= chats && chats.length > 0 && chats[0].listing ? chats[0].listing._id : "" %>';
+
+  // Auto-scroll to bottom
+  function scrollToBottom() {
+    const container = document.getElementById("messagesContainer");
+    container.scrollTop = container.scrollHeight;
+  }
+
+  window.addEventListener('load', scrollToBottom);
+
+  // Handle form submission
+  document.getElementById('messageForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const messageInput = document.getElementById('messageInput');
+    const message = messageInput.value.trim();
+    
+    if (!message) return;
+
+    // Add message to UI immediately
+    const messagesContainer = document.getElementById('messagesContainer');
+    const messageGroup = document.createElement('div');
+    messageGroup.className = 'message-group sent';
+    messageGroup.innerHTML = `
+      <div>
+        <div class="message-bubble">${escapeHtml(message)}</div>
+        <div class="message-time">
+          <i class="fas fa-clock"></i>
+          ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+        </div>
+      </div>
+    `;
+    
+    messagesContainer.appendChild(messageGroup);
+    messageInput.value = '';
+    scrollToBottom();
+    
+    // Send to server in background
+    try {
+      const response = await fetch('/chats/send', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          receiverId: otherUserId,
+          message: message,
+          listingId: listingId
+        })
+      });
+
+      const data = await response.json();
+      if (!data.success) {
+        console.error('Server error:', data.message);
+      }
+    } catch (error) {
+      console.error('Error sending to server:', error);
+    }
+  });
+
+  // Helper function to escape HTML
+  function escapeHtml(text) {
+    const map = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#039;'
+    };
+    return text.replace(/[&<>"']/g, m => map[m]);
+  }
+
+  // Also scroll on any new content
+  const observer = new MutationObserver(scrollToBottom);
+  observer.observe(document.getElementById("messagesContainer"), {
+    childList: true,
+    characterData: true,
+    subtree: true
+  });
+</script>

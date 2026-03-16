@@ -1,0 +1,294 @@
+<%- layout("layouts/boilerplate") %>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+<style>
+  body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+  }
+
+  .chat-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+
+  .chat-header {
+    text-align: center;
+    padding: 50px 30px;
+    background: white;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  }
+
+  .chat-title {
+    font-size: 2.8em;
+    font-weight: 800;
+    margin: 0;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 8px;
+  }
+
+  .chat-title i {
+    color: #667eea;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .chat-subtitle {
+    color: #666;
+    font-size: 1em;
+    margin: 0;
+    font-weight: 400;
+  }
+
+  .conversations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+  }
+
+  .conversation-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .conversation-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 15px 50px rgba(102, 126, 234, 0.25);
+  }
+
+  .conversation-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .conversation-info {
+    flex: 1;
+  }
+
+  .conversation-name {
+    font-size: 1.3em;
+    font-weight: 800;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .conversation-name i {
+    font-size: 0.9em;
+    opacity: 0.9;
+  }
+
+  .conversation-time {
+    font-size: 0.85em;
+    opacity: 0.8;
+    margin-top: 5px;
+  }
+
+  .unread-badge {
+    background: #ff6b6b;
+    color: white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1em;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4); }
+    50% { box-shadow: 0 4px 20px rgba(255, 107, 107, 0.7); }
+  }
+
+  .conversation-preview {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .preview-text {
+    color: #666;
+    font-size: 0.95em;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-weight: 500;
+  }
+
+  .preview-date {
+    font-size: 0.85em;
+    color: #999;
+    margin-top: auto;
+  }
+
+  .conversation-action {
+    padding: 0 20px 20px;
+  }
+
+  .btn-chat {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    font-size: 0.95em;
+  }
+
+  .btn-chat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 100px 30px;
+    background: white;
+    border-radius: 20px;
+    margin-top: 30px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  }
+
+  .empty-icon {
+    font-size: 6em;
+    margin-bottom: 25px;
+    animation: float 3.5s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-25px); }
+  }
+
+  .empty-text {
+    color: #333;
+    font-size: 1.6em;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .empty-subtext {
+    color: #666;
+    font-size: 1.05em;
+    margin-bottom: 40px;
+  }
+
+  .btn-start {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 16px 40px;
+    text-decoration: none;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    transition: all 0.3s;
+    font-size: 1.05em;
+  }
+
+  .btn-start:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(102, 126, 234, 0.5);
+  }
+
+  @media (max-width: 768px) {
+    .conversations-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .chat-title {
+      font-size: 2em;
+    }
+  }
+</style>
+
+<div class="chat-container">
+  <div class="chat-header">
+    <h1 class="chat-title">
+      <i class="fas fa-comments"></i>
+      Messages
+    </h1>
+    <p class="chat-subtitle">Connect with property owners and get your questions answered</p>
+  </div>
+
+  <% if (conversations && conversations.length > 0) { %>
+    <div class="conversations-grid">
+      <% conversations.forEach((conv) => { %>
+        <div class="conversation-card" onclick="window.location.href='/chats/<%= conv.partnerId %>'">
+          <div class="conversation-header">
+            <div class="conversation-info">
+              <h3 class="conversation-name">
+                <i class="fas fa-user-circle"></i>
+                <%= conv.partnerName %>
+              </h3>
+              <p class="conversation-time"><%= new Date(conv.lastTime).toLocaleDateString() %></p>
+            </div>
+            <% if (conv.unreadCount > 0) { %>
+              <div class="unread-badge"><%= conv.unreadCount %></div>
+            <% } %>
+          </div>
+          <div class="conversation-preview">
+            <p class="preview-text"><%= conv.lastMessage.substring(0, 80) %><%= conv.lastMessage.length > 80 ? '...' : '' %></p>
+            <span class="preview-date"><%= new Date(conv.lastTime).toLocaleTimeString() %></span>
+          </div>
+          <div class="conversation-action">
+            <button class="btn-chat">
+              <i class="fas fa-arrow-right"></i> Open Chat
+            </button>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <div class="empty-state">
+      <div class="empty-icon">💬</div>
+      <div class="empty-text">No messages yet</div>
+      <p class="empty-subtext">Start a conversation with property owners to ask questions about listings</p>
+      <a href="/listings" class="btn-start">
+        <i class="fas fa-home"></i> Browse Listings
+      </a>
+    </div>
+  <% } %>
+</div>
